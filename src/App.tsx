@@ -35,8 +35,17 @@ const STEPS: Array<{
   { id: 'final', shortLabel: 'Final', navLabel: '5. Final', icon: Sparkles },
 ];
 
+function getInitialStep(): StepId {
+  if (typeof window === 'undefined') return 'input';
+  const target = (window.location.hash.replace('#', '') || window.location.pathname.replace(/^\//, '')).toLowerCase();
+  if (target === 'scene' || target === 'storyboard' || target === 'video' || target === 'final') {
+    return target;
+  }
+  return 'input';
+}
+
 export default function App() {
-  const [step, setStep] = useState<StepId>('input');
+  const [step, setStep] = useState<StepId>(getInitialStep);
   const [expressions, setExpressions] = useState<PhraseItem[]>(DEFAULT_EXPRESSIONS);
   const [scene, setScene] = useState<SceneConfig>(DEFAULT_SCENE_CONFIG);
   const [beats, setBeats] = useState<StoryboardBeat[]>(DEFAULT_STORYBOARD);
@@ -101,6 +110,7 @@ export default function App() {
             expressions={expressions}
             onChange={setExpressions}
             onNext={() => goToStep('scene')}
+            onWatchVideo={() => goToStep('video')}
           />
         )}
 

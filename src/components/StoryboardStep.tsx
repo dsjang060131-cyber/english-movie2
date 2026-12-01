@@ -147,6 +147,10 @@ export function StoryboardStep({
           otherBeatsSummary,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Storyboard AI API unavailable (check GEMINI_API_KEY)');
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'Unable to regenerate beat');

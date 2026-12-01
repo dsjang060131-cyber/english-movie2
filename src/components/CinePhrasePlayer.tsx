@@ -107,6 +107,10 @@ export function CinePhrasePlayer({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lines: payloadLines }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Voice API unavailable (add GEMINI_API_KEY in project settings)');
+      }
       const data = await res.json();
       if (!res.ok || !Array.isArray(data.clips)) {
         throw new Error(data.error || 'Voiceover synthesis failed');
@@ -152,6 +156,8 @@ export function CinePhrasePlayer({
 
   useEffect(() => {
     drawFrameAt(timeRef.current);
+    const raf = requestAnimationFrame(() => drawFrameAt(timeRef.current));
+    return () => cancelAnimationFrame(raf);
   }, [drawFrameAt, timedLines]);
 
   const startPlaybackFrom = useCallback(

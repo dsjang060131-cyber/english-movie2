@@ -1,14 +1,15 @@
 import React from 'react';
-import { AlertTriangle, Plus, Trash2, ArrowRight, RotateCcw } from 'lucide-react';
+import { AlertTriangle, Plus, Trash2, ArrowRight, RotateCcw, Film } from 'lucide-react';
 import { DEFAULT_EXPRESSIONS, PhraseItem } from '../data/cinephraseDefaults';
 
 interface InputStepProps {
   expressions: PhraseItem[];
   onChange: (next: PhraseItem[]) => void;
   onNext: () => void;
+  onWatchVideo: () => void;
 }
 
-export function InputStep({ expressions, onChange, onNext }: InputStepProps) {
+export function InputStep({ expressions, onChange, onNext, onWatchVideo }: InputStepProps) {
   const filledCount = expressions.filter((e) => e.expression.trim().length > 0).length;
   const distinctMovies = new Set(
     expressions
@@ -59,14 +60,25 @@ export function InputStep({ expressions, onChange, onNext }: InputStepProps) {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={resetDefaults}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <RotateCcw className="w-4 h-4" />
-          Reset 6 Defaults
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onWatchVideo}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer shadow-xs"
+          >
+            <Film className="w-4 h-4" />
+            Watch 30s Video Now
+          </button>
+
+          <button
+            type="button"
+            onClick={resetDefaults}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Reset 6 Defaults
+          </button>
+        </div>
       </div>
 
       {/* Warning Banner when < 5 expressions or <= 1 movie */}
